@@ -312,7 +312,7 @@ class App {
         id: 'capabilities',
         label: 'Capabilities',
         icon: 'cube',
-        blurb: `${caps.count} governed capability definitions — ECF coordinates, outcomes, boundaries, and provenance.`,
+        blurb: `${caps.count} governed capabilities — ECF, outcomes, boundaries.`,
         module: 'capabilities',
         row: 3,
       });
@@ -323,14 +323,14 @@ class App {
       const counts = refs.content.counts || {};
       const countBits = [
         counts.iana_media_types != null ? `${counts.iana_media_types.toLocaleString()} media types` : null,
-        counts.iana_uri_schemes != null ? `${counts.iana_uri_schemes} URI schemes` : null,
+        counts.iana_uri_schemes != null ? `${counts.iana_uri_schemes} schemes` : null,
         counts.ecf_cells != null ? `${counts.ecf_cells} ECF cells` : null,
       ].filter(Boolean).join(' · ');
       this._appendCard({
         id: 'references',
         label: hint.label || 'Reference Registry',
         icon: ICONS[hint.icon] ? hint.icon : 'globe',
-        blurb: countBits ? `Authoritative registry mirrors — ${countBits}.` : (refs.content.summary || '').slice(0, 120),
+        blurb: countBits || (refs.content.summary || '').slice(0, 60),
         module: 'references',
         row: 4,
       });
@@ -360,7 +360,7 @@ class App {
       const card = this.cards.find((c) => c.id === 'metamodel');
       if (card) {
         card.blurb =
-          `${facts.entities}-entity relationship model across ${facts.layers} architectural layers — the semantic relationship graph.`;
+          `${facts.entities}-entity semantic graph across ${facts.layers} layers.`;
         const blurbEl = document.querySelector('.portal-card--metamodel .portal-card-blurb');
         if (blurbEl) blurbEl.textContent = card.blurb;
         document.querySelector('.portal-card--metamodel')
@@ -369,7 +369,7 @@ class App {
       const covCard = this.cards.find((c) => c.id === 'coverage');
       if (covCard) {
         covCard.blurb =
-          `${facts.cataloged} of ${facts.entities} entities have canonical catalogs — status distribution and allocation gaps, computed live.`;
+          `${facts.cataloged} of ${facts.entities} entities cataloged — computed live.`;
         const covEl = document.querySelector('.portal-card--coverage .portal-card-blurb');
         if (covEl) covEl.textContent = covCard.blurb;
         document.querySelector('.portal-card--coverage')

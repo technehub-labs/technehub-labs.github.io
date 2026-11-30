@@ -1355,7 +1355,7 @@ img, svg { display: block; max-width: 100%; }
   #cards-layer { top: 68px; bottom: 108px; }
   .portal-card { width: 100%; max-width: 200px; }
   .portal-card-inner { padding: 8px 12px; gap: 3px; }
-  .portal-card-blurb { -webkit-line-clamp: 1; font-size: 0.68rem; }
+  .portal-card-blurb { -webkit-line-clamp: 2; font-size: 0.68rem; }
   .cards-cluster { gap: 8px; max-width: 830px; grid-template-columns: repeat(4, minmax(150px, 200px)); }
 }
 
@@ -1372,7 +1372,7 @@ img, svg { display: block; max-width: 100%; }
   .portal-card { max-width: 195px; grid-column: auto !important; grid-row: auto !important; }
   .portal-card-inner { padding: 8px 10px; gap: 2px; }
   .portal-card-label { font-size: 0.8rem; }
-  .portal-card-blurb { -webkit-line-clamp: 1; font-size: 0.66rem; }
+  .portal-card-blurb { -webkit-line-clamp: 2; font-size: 0.66rem; }
   .marathon-timeline-container { bottom: 42px; padding: 0 16px; }
   .marathon-timeline-widget { width: min(420px, 48vw); }
   .bg-hud-layer { bottom: 48px; left: 16px; opacity: 0.55; }
@@ -1479,7 +1479,7 @@ img, svg { display: block; max-width: 100%; }
   .portal-card-inner { padding: 7px 9px; gap: 2px; }
   .portal-card-icon { width: 16px; height: 16px; }
   .portal-card-label { font-size: 0.74rem; }
-  .portal-card-blurb { display: none; }
+  .portal-card-blurb { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 0.63rem; line-height: 1.3; }
   .search-hint { display: none; }
   .timeline-ticks { font-size: 0.5rem; }
 }
